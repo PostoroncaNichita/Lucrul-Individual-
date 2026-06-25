@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Индивидуальная работа — Математическая библиотека ООП</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Математическая библиотека (ООП)</h1>
+    <p class="sub">Векторы, матрицы, уравнения и доп. анализ функции</p>
+
+    <section class="card">
+      <h2>1) Векторы</h2>
+      <label>Вектор 1 (через пробел)</label>
+      <input id="v1" placeholder="3 4">
+
+      <label>Вектор 2 (если нужен)</label>
+      <input id="v2" placeholder="1 2">
+
+      <label>Скаляр (для умножения)</label>
+      <input id="vScalar" placeholder="2">
+
+      <label>Операция</label>
+      <select id="vOp">
+        <option value="length">Длина вектора</option>
+        <option value="dot">Скалярное произведение</option>
+        <option value="angle">Угол между векторами</option>
+        <option value="add">Сложение векторов</option>
+        <option value="sub">Вычитание векторов</option>
+        <option value="scale">Умножение на скаляр</option>
+        <option value="collinear">Проверка коллинеарности</option>
+      </select>
+
+      <button onclick="runVector()">Выполнить</button>
+    </section>
+
+    <section class="card">
+      <h2>2) Матрицы</h2>
+      <label>Матрица 1 (строки через ;, элементы через пробел)</label>
+      <input id="m1" placeholder="1 2; 3 4">
+
+      <label>Матрица 2 (если нужна)</label>
+      <input id="m2" placeholder="5 6; 7 8">
+
+      <label>Вектор (для умножения матрицы на вектор)</label>
+      <input id="mVec" placeholder="1 2">
+
+      <label>b (для Гаусса)</label>
+      <input id="mB" placeholder="5 11">
+
+      <label>Операция</label>
+      <select id="mOp">
+        <option value="add">Сложение матриц</option>
+        <option value="sub">Вычитание матриц</option>
+        <option value="mul_matrix">Умножение матриц</option>
+        <option value="mul_vector">Умножение матрицы на вектор</option>
+        <option value="transpose">Транспонирование</option>
+        <option value="det">Определитель</option>
+        <option value="gauss">Решение СЛАУ методом Гаусса</option>
+      </select>
+
+      <button onclick="runMatrix()">Выполнить</button>
+    </section>
+
+    <section class="card">
+      <h2>3) Уравнения</h2>
+      <label>Операция</label>
+      <select id="eOp">
+        <option value="linear">Линейное (ax + b = 0)</option>
+        <option value="quadratic">Квадратное (ax² + bx + c = 0)</option>
+        <option value="system">Система (через матрицу + b)</option>
+      </select>
+
+      <label>a</label>
+      <input id="ea" placeholder="1">
+      <label>b</label>
+      <input id="eb" placeholder="-3">
+      <label>c</label>
+      <input id="ec" placeholder="2">
+
+      <label>Матрица системы (для system)</label>
+      <input id="eMatrix" placeholder="2 1; 1 -1">
+      <label>Вектор b системы</label>
+      <input id="eB" placeholder="5 1">
+
+      <button onclick="runEquation()">Выполнить</button>
+    </section>
+
+    <section class="card">
+      <h2>4) Доп. класс: Анализ функции</h2>
+      <p>f(x)=a*x²+b*x+c</p>
+
+      <label>a b c</label>
+      <input id="fa" placeholder="1">
+      <input id="fb" placeholder="-3">
+      <input id="fc" placeholder="2">
+
+      <label>Отрезок [left, right] и step</label>
+      <input id="fLeft" placeholder="-5">
+      <input id="fRight" placeholder="5">
+      <input id="fStep" placeholder="0.1">
+
+      <label>Операция</label>
+      <select id="fOp">
+        <option value="minmax">Минимум/максимум на отрезке</option>
+        <option value="roots">Пересечения с Ox (нули)</option>
+      </select>
+
+      <button onclick="runFunction()">Выполнить</button>
+    </section>
+
+    <section class="card">
+      <h2>Результат</h2>
+      <pre id="output">Здесь будет ответ...</pre>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
